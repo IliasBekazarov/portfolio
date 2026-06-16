@@ -62,7 +62,7 @@ export default function HeroSection() {
 
         {/* ── Top label row ──────────────────────────────── */}
         <motion.div {...fadeUp(0.1)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
-          <span className="section-label">JUNIOR_FRONTEND_DEVELOPER // 2026_V.1</span>
+          <span className="section-label">FRONTEND_DEVELOPER // 2026_V.1</span>
           <span className="status-dot">AVAILABLE_FOR_HIRE</span>
         </motion.div>
 
@@ -84,7 +84,7 @@ export default function HeroSection() {
             color: 'var(--text-2)', letterSpacing: '0.1em',
             marginTop: 16,
           }}>
-            JUNIOR FRONTEND DEVELOPER — BUILDING REAL PRODUCTS WITH REACT & JAVASCRIPT
+            FRONTEND DEVELOPER — BUILDING REAL PRODUCTS WITH REACT & JAVASCRIPT
           </p>
         </motion.div>
 

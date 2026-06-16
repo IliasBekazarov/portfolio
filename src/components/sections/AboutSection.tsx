@@ -65,7 +65,7 @@ export default function AboutSection() {
             >
               <h2 style={{ fontWeight: 900, fontSize: '2rem', fontStyle: 'italic', marginBottom: 16 }}>ABOUT ME</h2>
               <p style={{ color: 'var(--text-2)', lineHeight: 1.7, fontSize: '0.95rem' }}>
-                Junior Frontend Developer and IT student with hands-on experience building real-world
+                Frontend Developer and IT student with hands-on experience building real-world
                 web applications using React and JavaScript. Worked on an Attendance Marking System and
                 a Smart Booking System — from REST API integration to responsive UI. Motivated to grow,
                 ship great products, and contribute through teamwork and continuous learning.
