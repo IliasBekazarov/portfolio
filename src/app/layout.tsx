@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Ilias Beknazarov — Frontend Developer",
-  description: "Frontend Developer and IT student building real-world web applications with React, JavaScript, Python and Django. Based in Bishkek, Kyrgyzstan. Contact: ilias.dev.kg@gmail.com",
-  keywords: ["developer", "frontend", "React", "JavaScript", "Python", "Django", "portfolio", "Ilias Beknazarov"],
+  description: "Frontend Developer building real products end-to-end: AI computer vision (YOLOv8), gamified EdTech, job marketplaces and client work. React, TypeScript, Django, Node.js. Based in Bishkek, Kyrgyzstan. Contact: ilias.dev.kg@gmail.com",
+  keywords: ["developer", "frontend", "fullstack", "React", "TypeScript", "JavaScript", "Python", "Django", "Node.js", "portfolio", "Ilias Beknazarov", "Bishkek", "Kyrgyzstan"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

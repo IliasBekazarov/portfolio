@@ -2,27 +2,71 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLang, LANGS } from '@/lib/i18n';
 
-const links = [
-  { label: 'Home',       href: '#home' },
-  { label: 'About',      href: '#about' },
-  { label: 'Projects',   href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-];
+const SECTION_IDS = ['home', 'about', 'projects', 'experience'] as const;
+
+function LangSwitcher({ compact = false }: { compact?: boolean }) {
+  const { lang, setLang } = useLang();
+  return (
+    <div
+      style={{
+        display: 'flex', alignItems: 'center', gap: 2,
+        border: '1px solid var(--border)', borderRadius: 8,
+        padding: 2, background: 'var(--bg-card)',
+      }}
+      role="group"
+      aria-label="Language"
+    >
+      {LANGS.map(({ code, label }) => {
+        const active = lang === code;
+        return (
+          <button
+            key={code}
+            onClick={() => setLang(code)}
+            data-hover="true"
+            aria-pressed={active}
+            className="font-mono"
+            style={{
+              padding: compact ? '6px 10px' : '5px 9px',
+              borderRadius: 6,
+              border: 'none',
+              cursor: 'pointer',
+              fontSize: '0.62rem',
+              letterSpacing: '0.1em',
+              background: active ? 'rgba(0,212,255,0.12)' : 'transparent',
+              color: active ? 'var(--accent)' : 'var(--text-2)',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Navigation() {
+  const { t } = useLang();
   const [active, setActive] = useState('home');
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const links = [
+    { label: t.nav.home,       href: '#home' },
+    { label: t.nav.about,      href: '#about' },
+    { label: t.nav.projects,   href: '#projects' },
+    { label: t.nav.experience, href: '#experience' },
+  ];
+
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
-      const sections = links.map(l => l.href.slice(1));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
+      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(SECTION_IDS[i]);
         if (el && window.scrollY >= el.offsetTop - 120) {
-          setActive(sections[i]);
+          setActive(SECTION_IDS[i]);
           break;
         }
       }
@@ -87,18 +131,22 @@ export default function Navigation() {
             ))}
           </nav>
 
-          {/* CTA + Mobile burger */}
+          {/* Lang switcher + CTA + Mobile burger */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <a href="mailto:ilias@example.com" className="btn" data-hover="true"
+            <div className="hidden-mobile">
+              <LangSwitcher />
+            </div>
+            <a href="mailto:ilias.dev.kg@gmail.com" className="btn" data-hover="true"
               style={{ padding: '10px 20px', fontSize: '0.7rem', display: 'none' }}
               id="nav-cta">
-              Hire me
+              {t.nav.hireMe}
             </a>
             {/* Burger — mobile */}
             <button
               onClick={() => setMenuOpen(o => !o)}
               data-hover="true"
               className="show-mobile"
+              aria-label="Menu"
               style={{ background: 'none', border: 'none', display: 'flex', flexDirection: 'column', gap: 5, padding: 4 }}
             >
               {[0,1,2].map(i => (
@@ -142,6 +190,14 @@ export default function Navigation() {
                 {link.label}
               </motion.button>
             ))}
+            <motion.div
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: links.length * 0.06 }}
+              style={{ display: 'flex' }}
+            >
+              <LangSwitcher compact />
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { LanguageProvider } from '@/lib/i18n';
 import Navigation from '@/components/layout/Navigation';
 import { ScrollProgressBar, SectionDots, SectionReveal } from '@/components/layout/ScrollEffects';
 import HeroSection from '@/components/sections/HeroSection';
@@ -14,7 +15,7 @@ const CustomCursor = dynamic(() => import('@/components/layout/CustomCursor'), {
 
 export default function Home() {
   return (
-    <>
+    <LanguageProvider>
       <CustomCursor />
       <ScrollProgressBar />
       <SectionDots />
@@ -40,6 +41,6 @@ export default function Home() {
           <SectionReveal delay={60}><ContactSection /></SectionReveal>
         </section>
       </main>
-    </>
+    </LanguageProvider>
   );
 }

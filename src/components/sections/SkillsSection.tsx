@@ -2,54 +2,21 @@
 
 import { useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { useLang } from '@/lib/i18n';
 
 const INSTALL_LINES = [
-  { text: '+ react@18.2.0',        color: 'var(--green)' },
+  { text: '+ react@19.2.0',        color: 'var(--green)' },
+  { text: '+ typescript@5.6.0',    color: 'var(--green)' },
   { text: '+ javascript@ES2024',   color: 'var(--green)' },
+  { text: '+ tailwindcss@4.0.0',   color: 'var(--green)' },
   { text: '+ html-css@latest',     color: 'var(--green)' },
   { text: '+ python@3.12.0',       color: 'var(--green)' },
-  { text: '+ django@5.0.0',        color: 'var(--green)' },
+  { text: '+ django@4.2.0',        color: 'var(--green)' },
+  { text: '+ node-express@4.19',   color: 'var(--green)' },
   { text: '+ postgresql@16.0.0',   color: 'var(--green)' },
+  { text: '+ supabase@2.45.0',     color: 'var(--green)' },
   { text: '+ rest-api@latest',     color: 'var(--green)' },
   { text: '+ git@2.44.0',          color: 'var(--green)' },
-  { text: ' ',                     color: '' },
-  { text: '✓ Installation complete — 8 packages installed', color: 'var(--accent)' },
-];
-
-const TABS = [
-  {
-    id: 'frontend', icon: '⚛', label: 'Frontend', count: 3,
-    skills: [
-      { name: 'React.js',    version: 'v18.2.0',  pct: 85, color: '#61dafb' },
-      { name: 'JavaScript',  version: 'ES2024',   pct: 88, color: '#f7df1e' },
-      { name: 'HTML / CSS',  version: 'latest',   pct: 90, color: '#e34c26' },
-    ],
-  },
-  {
-    id: 'backend', icon: '⚙', label: 'Backend', count: 4,
-    skills: [
-      { name: 'Python',      version: 'v3.12.0',  pct: 72, color: '#ffd43b' },
-      { name: 'Django',      version: 'v5.0.0',   pct: 70, color: '#092e20' },
-      { name: 'PostgreSQL',  version: 'v16.0.0',  pct: 68, color: '#336791' },
-      { name: 'REST API',    version: 'latest',   pct: 75, color: 'var(--green)' },
-    ],
-  },
-  {
-    id: 'tools', icon: '�', label: 'Tools', count: 3,
-    skills: [
-      { name: 'Git / GitHub', version: 'v2.44.0', pct: 80, color: '#f05032' },
-      { name: 'Figma',        version: 'latest',  pct: 65, color: '#f24e1e' },
-      { name: 'VS Code',      version: 'latest',  pct: 90, color: 'var(--accent)' },
-    ],
-  },
-  {
-    id: 'languages', icon: '🌐', label: 'Languages', count: 3,
-    skills: [
-      { name: 'Kyrgyz',   version: 'native',  pct: 100, color: '#e83e3e' },
-      { name: 'Russian',  version: 'A2',      pct: 45,  color: '#4285f4' },
-      { name: 'English',  version: 'A2',      pct: 40,  color: 'var(--yellow)' },
-    ],
-  },
 ];
 
 type Ease4 = [number, number, number, number];
@@ -88,10 +55,54 @@ function SkillCard({ name, version, pct, color, i, visible }: {
 }
 
 export default function SkillsSection() {
+  const { t } = useLang();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
   const [activeTab, setActiveTab] = useState('frontend');
-  const currentTab = TABS.find(t => t.id === activeTab)!;
+
+  const tabs = [
+    {
+      id: 'frontend', icon: '⚛', label: t.skills.tabs.frontend,
+      skills: [
+        { name: 'React.js',      version: 'v19.2.0',  pct: 85, color: '#61dafb' },
+        { name: 'TypeScript',    version: 'v5.6.0',   pct: 78, color: '#3178c6' },
+        { name: 'JavaScript',    version: 'ES2024',   pct: 88, color: '#f7df1e' },
+        { name: 'Tailwind CSS',  version: 'v4.0.0',   pct: 88, color: '#38bdf8' },
+        { name: 'HTML / CSS',    version: 'latest',   pct: 90, color: '#e34c26' },
+      ],
+    },
+    {
+      id: 'backend', icon: '⚙', label: t.skills.tabs.backend,
+      skills: [
+        { name: 'Python',            version: 'v3.12.0', pct: 72, color: '#ffd43b' },
+        { name: 'Django + DRF',      version: 'v4.2.0',  pct: 70, color: '#44b78b' },
+        { name: 'Node.js / Express', version: 'v4.19',   pct: 65, color: '#8cc84b' },
+        { name: 'PostgreSQL',        version: 'v16.0.0', pct: 68, color: '#336791' },
+        { name: 'Supabase',          version: 'v2.45',   pct: 70, color: '#3ecf8e' },
+        { name: 'REST API',          version: 'latest',  pct: 75, color: 'var(--green)' },
+      ],
+    },
+    {
+      id: 'tools', icon: '🔧', label: t.skills.tabs.tools,
+      skills: [
+        { name: 'Git / GitHub',      version: 'v2.44.0', pct: 80, color: '#f05032' },
+        { name: 'Docker',            version: 'basics',  pct: 55, color: '#2496ed' },
+        { name: 'Vercel / Railway',  version: 'deploy',  pct: 78, color: 'var(--accent)' },
+        { name: 'Figma',             version: 'latest',  pct: 65, color: '#f24e1e' },
+        { name: 'VS Code',           version: 'latest',  pct: 90, color: '#007acc' },
+      ],
+    },
+    {
+      id: 'languages', icon: '🌐', label: t.skills.tabs.languages,
+      skills: [
+        { name: t.skills.spoken.kyrgyz,  version: t.skills.spoken.native, pct: 100, color: '#e83e3e' },
+        { name: t.skills.spoken.russian, version: 'A2',                   pct: 45,  color: '#4285f4' },
+        { name: t.skills.spoken.english, version: 'A2',                   pct: 40,  color: 'var(--yellow)' },
+      ],
+    },
+  ];
+
+  const currentTab = tabs.find(tab => tab.id === activeTab)!;
 
   return (
     <div className="section" ref={ref}>
@@ -135,12 +146,21 @@ export default function SkillsSection() {
                     className="font-mono"
                     initial={{ opacity: 0, x: -10 }}
                     animate={inView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.3, delay: 0.3 + i * 0.08 }}
+                    transition={{ duration: 0.3, delay: 0.3 + i * 0.06 }}
                     style={{ fontSize: '0.72rem', color: line.color || 'var(--text-2)' }}
                   >
                     {line.text}
                   </motion.div>
                 ))}
+                <motion.div
+                  className="font-mono"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.3, delay: 0.3 + INSTALL_LINES.length * 0.06 + 0.1 }}
+                  style={{ fontSize: '0.72rem', color: 'var(--accent)', marginTop: 6 }}
+                >
+                  {t.skills.installDone}
+                </motion.div>
               </div>
               <motion.span
                 className="font-mono"
@@ -159,15 +179,15 @@ export default function SkillsSection() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.12, ease: E }}
           >
-            <div className="section-label" style={{ marginBottom: 8 }}>TECH_ARSENAL</div>
+            <div className="section-label" style={{ marginBottom: 8 }}>{t.skills.label}</div>
             <h2 style={{ fontSize: 'clamp(1.8rem,4vw,2.6rem)', fontWeight: 900, fontStyle: 'italic', marginBottom: 22 }}>
-              My Arsenal
+              {t.skills.title}
             </h2>
 
             {/* Tabs */}
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 18 }}>
-              {TABS.map(tab => {
-                const active = activeTab === tab.id;
+              {tabs.map(tab => {
+                const isActive = activeTab === tab.id;
                 return (
                   <button
                     key={tab.id}
@@ -176,9 +196,9 @@ export default function SkillsSection() {
                     style={{
                       display: 'flex', alignItems: 'center', gap: 7,
                       padding: '8px 14px', borderRadius: 8, cursor: 'pointer',
-                      border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
-                      background: active ? 'rgba(0,212,255,0.07)' : 'var(--bg-card)',
-                      color: active ? 'var(--accent)' : 'var(--text-2)',
+                      border: `1px solid ${isActive ? 'var(--accent)' : 'var(--border)'}`,
+                      background: isActive ? 'rgba(0,212,255,0.07)' : 'var(--bg-card)',
+                      color: isActive ? 'var(--accent)' : 'var(--text-2)',
                       fontSize: '0.68rem', letterSpacing: '0.06em',
                       transition: 'all 0.2s ease',
                     }}
@@ -186,10 +206,10 @@ export default function SkillsSection() {
                     <span>{tab.icon}</span>
                     <span>{tab.label}</span>
                     <span style={{
-                      background: active ? 'var(--accent)' : 'rgba(255,255,255,0.08)',
-                      color: active ? 'var(--bg)' : 'var(--text-2)',
+                      background: isActive ? 'var(--accent)' : 'rgba(255,255,255,0.08)',
+                      color: isActive ? 'var(--bg)' : 'var(--text-2)',
                       borderRadius: 999, padding: '1px 6px', fontSize: '0.56rem',
-                    }}>{tab.count}</span>
+                    }}>{tab.skills.length}</span>
                   </button>
                 );
               })}

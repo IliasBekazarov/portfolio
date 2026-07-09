@@ -2,12 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useLang } from '@/lib/i18n';
 
-const TICKER_ITEMS = [
-  'REACT.JS', '✦', 'JAVASCRIPT', '✦', 'HTML / CSS', '✦', 'PYTHON', '✦',
-  'DJANGO', '✦', 'POSTGRESQL', '✦', 'REST API', '✦', 'GIT / GITHUB', '✦',
-  'REACT.JS', '✦', 'JAVASCRIPT', '✦', 'HTML / CSS', '✦', 'PYTHON', '✦',
-  'DJANGO', '✦', 'POSTGRESQL', '✦', 'REST API', '✦', 'GIT / GITHUB', '✦',
+const TICKER_TECH = [
+  'REACT.JS', 'TYPESCRIPT', 'JAVASCRIPT', 'TAILWIND CSS', 'PYTHON',
+  'DJANGO', 'NODE.JS', 'POSTGRESQL', 'SUPABASE', 'REST API', 'GIT / GITHUB',
+];
+const TICKER_ITEMS = [...TICKER_TECH, ...TICKER_TECH].flatMap(item => [item, '✦']);
+
+const STACK = [
+  { cat: '+ WEB',      items: 'React • TypeScript' },
+  { cat: '+ BACKEND',  items: 'Django • Node.js' },
+  { cat: '+ DATABASE', items: 'PostgreSQL • Supabase' },
+  { cat: '+ TOOLS',    items: 'Git • Docker • Figma' },
 ];
 
 const fadeUp = (delay = 0) => ({
@@ -17,6 +24,7 @@ const fadeUp = (delay = 0) => ({
 });
 
 export default function HeroSection() {
+  const { t } = useLang();
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setTimeout(() => setMounted(true), 100); }, []);
 
@@ -62,8 +70,8 @@ export default function HeroSection() {
 
         {/* ── Top label row ──────────────────────────────── */}
         <motion.div {...fadeUp(0.1)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
-          <span className="section-label">FRONTEND_DEVELOPER // 2026_V.1</span>
-          <span className="status-dot">AVAILABLE_FOR_HIRE</span>
+          <span className="section-label">{t.hero.topLabel}</span>
+          <span className="status-dot">{t.hero.available}</span>
         </motion.div>
 
         {/* ── Name ──────────────────────────────────────── */}
@@ -84,7 +92,7 @@ export default function HeroSection() {
             color: 'var(--text-2)', letterSpacing: '0.1em',
             marginTop: 16,
           }}>
-            FRONTEND DEVELOPER — BUILDING REAL PRODUCTS WITH REACT & JAVASCRIPT
+            {t.hero.subtitle}
           </p>
         </motion.div>
 
@@ -99,26 +107,21 @@ export default function HeroSection() {
           <div className="card card-glow" style={{ padding: '22px 24px', position: 'relative', overflow: 'hidden' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
               <div style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--green)', boxShadow: '0 0 8px var(--green)' }} />
-              <span className="section-label" style={{ fontSize: '0.65rem' }}>ACTIVE_CODE</span>
+              <span className="section-label" style={{ fontSize: '0.65rem' }}>{t.hero.card1Label}</span>
             </div>
             <p style={{ fontWeight: 600, fontSize: '1rem', lineHeight: 1.5, marginBottom: 16, color: 'var(--text)' }}>
-              Frontend dev & IT student — building real-world apps with React, Django & REST APIs
+              {t.hero.card1Text}
             </p>
             <p className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-2)', letterSpacing: '0.1em' }}>
-              // UNIVERSITY_PROJECTS • TEAM_BASED • GROWING_FAST
+              {t.hero.card1Mono}
             </p>
           </div>
 
           {/* Card 2 — Stack */}
           <div className="card card-glow" style={{ padding: '22px 24px' }}>
-            <div className="section-label" style={{ fontSize: '0.65rem', marginBottom: 16 }}>ECOSYSTEM_STACK</div>
+            <div className="section-label" style={{ fontSize: '0.65rem', marginBottom: 16 }}>{t.hero.card2Label}</div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 24px' }}>
-              {[
-                { cat: '+ WEB', items: 'React • JavaScript' },
-                { cat: '+ BACKEND', items: 'Python • Django' },
-                { cat: '+ DATABASE', items: 'PostgreSQL • REST API' },
-                { cat: '+ TOOLS', items: 'Git • GitHub • Figma' },
-              ].map(s => (
+              {STACK.map(s => (
                 <div key={s.cat}>
                   <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--accent)', marginBottom: 4, letterSpacing: '0.06em' }}>{s.cat}</div>
                   <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-2)' }}>{s.items}</div>
@@ -127,7 +130,7 @@ export default function HeroSection() {
             </div>
             <div style={{ marginTop: 20 }}>
               <a href="#contact" className="btn btn-solid" style={{ width: '100%', justifyContent: 'center', padding: '13px 20px', fontSize: '0.7rem' }} data-hover="true">
-                START COLLABORATION
+                {t.hero.startCollab}
               </a>
             </div>
           </div>
@@ -145,15 +148,15 @@ export default function HeroSection() {
                 ONLINE_24/7
               </div>
             </div>
-            <p style={{ fontSize: '1.1rem', fontWeight: 500, color: 'var(--text-2)', marginBottom: 6 }}>Remote</p>
+            <p style={{ fontSize: '1.1rem', fontWeight: 500, color: 'var(--text-2)', marginBottom: 6 }}>{t.hero.remote}</p>
             <p style={{ fontSize: '1.8rem', fontWeight: 700, marginBottom: 20 }}>
-              <span className="text-accent">World</span>wide
+              <span className="text-accent">{t.hero.worldA}</span>{t.hero.worldB}
             </p>
             <div>
-              <div className="font-mono" style={{ fontSize: '0.6rem', letterSpacing: '0.15em', color: 'var(--text-2)', marginBottom: 4 }}>LOCATION_BASE</div>
+              <div className="font-mono" style={{ fontSize: '0.6rem', letterSpacing: '0.15em', color: 'var(--text-2)', marginBottom: 4 }}>{t.hero.locationBase}</div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontWeight: 600, letterSpacing: '0.05em' }}>BISHKEK, KG</span>
-                <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--green)' }}>● Online</span>
+                <span style={{ fontWeight: 600, letterSpacing: '0.05em' }}>{t.hero.city}</span>
+                <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--green)' }}>{t.hero.online}</span>
               </div>
             </div>
           </div>

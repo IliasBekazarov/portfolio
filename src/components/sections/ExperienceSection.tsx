@@ -2,39 +2,17 @@
 
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useLang } from '@/lib/i18n';
 
-const JOBS = [
-  {
-    date: 'SEP 2025 — DEC 2025',
-    role: 'FULL STACK DEVELOPER (INTERN)',
-    company: 'SU Solution · Bishkek',
-    desc: 'Developed a web-based Attendance Marking System for university use. Implemented student attendance tracking, reporting, and leave request features. Built REST APIs and integrated frontend with backend services.',
-    tags: ['PYTHON', 'DJANGO', 'REACT.JS', 'POSTGRESQL', 'REST API'],
-  },
-  {
-    date: 'FEB 2025 — APR 2025',
-    role: 'FRONTEND DEVELOPER (TEAM PROJECT)',
-    company: 'StartApp · Remote',
-    desc: 'Built the frontend of a Smart Booking System using React. Implemented an online queue system allowing users to book dentist appointments remotely. Collaborated with backend developers to integrate REST APIs.',
-    tags: ['REACT.JS', 'JAVASCRIPT', 'REST API', 'HTML', 'CSS'],
-  },
+const JOB_TAGS: string[][] = [
+  ['REACT.JS', 'TYPESCRIPT', 'DJANGO', 'NODE.JS', 'YOLOV8', 'VERCEL'],
+  ['PYTHON', 'DJANGO', 'REACT.JS', 'POSTGRESQL', 'REST API'],
+  ['REACT.JS', 'JAVASCRIPT', 'REST API', 'HTML', 'CSS'],
 ];
 
-const EDU = [
-  {
-    date: 'SEP 2024 — DEC 2025',
-    degree: 'IT & BUSINESS COLLEGE',
-    school: 'Salymbekov University · Bishkek',
-    desc: 'IT student specialising in frontend development. Built real-world university and team-based projects including the Attendance Marking System.',
-    tags: ['FRONTEND', 'WEB DEV', 'DATABASES'],
-  },
-  {
-    date: 'JAN 2026 — APR 2026',
-    degree: 'EXCHANGE PROGRAM',
-    school: 'INTI International University · Malaysia',
-    desc: 'Academic Mobility Program. International study experience at a top Malaysian university, broadening technical and global perspective.',
-    tags: ['INTERNATIONAL', 'EXCHANGE', 'MALAYSIA'],
-  },
+const EDU_TAGS: string[][] = [
+  ['FRONTEND', 'WEB DEV', 'DATABASES'],
+  ['INTERNATIONAL', 'EXCHANGE', 'MALAYSIA'],
 ];
 
 function TimelineCard({ date, title, sub, desc, tags, i, inView }: {
@@ -65,6 +43,7 @@ function TimelineCard({ date, title, sub, desc, tags, i, inView }: {
 }
 
 export default function ExperienceSection() {
+  const { t } = useLang();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
 
@@ -81,12 +60,12 @@ export default function ExperienceSection() {
               transition={{ duration: 0.6 }}
               style={{ marginBottom: 24 }}
             >
-              <div className="section-label" style={{ marginBottom: 10 }}>WORK_HISTORY</div>
-              <h2 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 900, fontStyle: 'italic' }}>Experience</h2>
+              <div className="section-label" style={{ marginBottom: 10 }}>{t.experience.workLabel}</div>
+              <h2 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 900, fontStyle: 'italic' }}>{t.experience.workTitle}</h2>
             </motion.div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              {JOBS.map((j, i) => (
-                <TimelineCard key={i} date={j.date} title={j.role} sub={j.company} desc={j.desc} tags={j.tags} i={i} inView={inView} />
+              {t.experience.jobs.map((j, i) => (
+                <TimelineCard key={i} date={j.date} title={j.role} sub={j.company} desc={j.desc} tags={JOB_TAGS[i] ?? []} i={i} inView={inView} />
               ))}
             </div>
           </div>
@@ -99,12 +78,12 @@ export default function ExperienceSection() {
               transition={{ duration: 0.6, delay: 0.1 }}
               style={{ marginBottom: 24 }}
             >
-              <div className="section-label" style={{ marginBottom: 10 }}>ACADEMIC_PATH</div>
-              <h2 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 900, fontStyle: 'italic' }}>Education</h2>
+              <div className="section-label" style={{ marginBottom: 10 }}>{t.experience.eduLabel}</div>
+              <h2 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 900, fontStyle: 'italic' }}>{t.experience.eduTitle}</h2>
             </motion.div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              {EDU.map((e, i) => (
-                <TimelineCard key={i} date={e.date} title={e.degree} sub={e.school} desc={e.desc} tags={e.tags} i={i} inView={inView} />
+              {t.experience.edu.map((e, i) => (
+                <TimelineCard key={i} date={e.date} title={e.degree} sub={e.school} desc={e.desc} tags={EDU_TAGS[i] ?? []} i={i} inView={inView} />
               ))}
             </div>
           </div>
@@ -123,7 +102,7 @@ export default function ExperienceSection() {
             className="btn btn-solid font-mono"
             style={{ letterSpacing: '0.12em', fontSize: '0.72rem', padding: '14px 40px' }}
           >
-            DOWNLOAD_FULL_CV ↓
+            {t.experience.downloadCV}
           </a>
         </motion.div>
       </div>

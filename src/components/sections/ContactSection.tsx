@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useLang } from '@/lib/i18n';
 
 const SOCIALS = [
   { label: 'GITHUB',    href: 'https://github.com/IliasBekazarov',     handle: '@IliasBekazarov' },
@@ -11,6 +12,7 @@ const SOCIALS = [
 ];
 
 export default function ContactSection() {
+  const { t } = useLang();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
   const [time, setTime] = useState('');
@@ -30,7 +32,7 @@ export default function ContactSection() {
   }, []);
 
   return (
-    <section id="contact" ref={ref} style={{
+    <section ref={ref} style={{
       background: 'var(--bg)',
       padding: 'clamp(80px,10vw,140px) 0 0',
       overflow: 'hidden',
@@ -44,30 +46,29 @@ export default function ContactSection() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
           >
-            <div className="section-label" style={{ marginBottom: 20 }}>GET_IN_TOUCH</div>
+            <div className="section-label" style={{ marginBottom: 20 }}>{t.contact.label}</div>
 
             <div style={{ lineHeight: 0.95, fontWeight: 900, fontStyle: 'italic' }}>
-              {[
-                { text: "LET'S BUILD", outline: false },
-                { text: 'THE FUTURE', outline: true },
-                { text: 'TOGETHER', outline: true },
-              ].map(({ text, outline }, i) => (
-                <div key={i} style={{
-                  fontSize: 'clamp(2.6rem, 7vw, 5.5rem)',
-                  WebkitTextStroke: outline ? '1.5px var(--text)' : 'none',
-                  color: outline ? 'transparent' : 'var(--text)',
-                  display: 'block',
-                }}>{text}</div>
-              ))}
+              {t.contact.lines.map((text, i) => {
+                const outline = i > 0;
+                return (
+                  <div key={i} style={{
+                    fontSize: 'clamp(2.6rem, 7vw, 5.5rem)',
+                    WebkitTextStroke: outline ? '1.5px var(--text)' : 'none',
+                    color: outline ? 'transparent' : 'var(--text)',
+                    display: 'block',
+                  }}>{text}</div>
+                );
+              })}
             </div>
 
             {/* CTA buttons */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 36 }}>
               <a href="mailto:ilias.dev.kg@gmail.com" className="btn btn-accent" style={{ fontSize: '0.72rem', letterSpacing: '0.1em', padding: '14px 28px' }}>
-                START A PROJECT ↗
+                {t.contact.startProject}
               </a>
-              <a href="#contact" className="btn btn-solid" style={{ fontSize: '0.72rem', letterSpacing: '0.1em', padding: '14px 28px' }}>
-                <span className="status-dot" /> AVAILABLE FOR HIRE
+              <a href="mailto:ilias.dev.kg@gmail.com" className="btn btn-solid" style={{ fontSize: '0.72rem', letterSpacing: '0.1em', padding: '14px 28px' }}>
+                <span className="status-dot" /> {t.contact.available}
               </a>
             </div>
           </motion.div>
@@ -81,7 +82,7 @@ export default function ContactSection() {
           >
             {/* Social links */}
             <div>
-              <div className="section-label" style={{ marginBottom: 14 }}>SOCIAL_CONNECT</div>
+              <div className="section-label" style={{ marginBottom: 14 }}>{t.contact.socialLabel}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {SOCIALS.map(s => (
                   <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
@@ -97,12 +98,12 @@ export default function ContactSection() {
 
             {/* Live clock */}
             <div>
-              <div className="section-label" style={{ marginBottom: 10 }}>LOCAL_TIME</div>
+              <div className="section-label" style={{ marginBottom: 10 }}>{t.contact.timeLabel}</div>
               <div className="font-mono" style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', fontWeight: 900, letterSpacing: '-0.02em', color: 'var(--accent)' }}>
                 {time || '00:00:00'}
               </div>
               <div className="font-mono" style={{ fontSize: '0.65rem', letterSpacing: '0.12em', color: 'var(--text-2)', marginTop: 6 }}>
-                BISHKEK, KYRGYZSTAN · UTC+6
+                {t.contact.tzLine}
               </div>
             </div>
           </motion.div>
@@ -126,7 +127,7 @@ export default function ContactSection() {
         }}
       >
         <span className="font-mono" style={{ fontSize: '0.62rem', letterSpacing: '0.12em', color: 'var(--text-2)' }}>
-          © 2026 — LAUNCHED MAY 2026
+          {t.contact.footer}
         </span>
       </motion.div>
     </section>
